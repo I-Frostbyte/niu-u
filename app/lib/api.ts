@@ -10,7 +10,11 @@ export async function apiRequest(
 
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    ...options.headers,
+  }
+
+  if (options.headers) {
+    const extraHeaders = options.headers as Record<string, string>
+    Object.assign(headers, extraHeaders)
   }
 
   if (token) {

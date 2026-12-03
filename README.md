@@ -31,7 +31,7 @@ Each microservice lives in its own folder under the repository root and follows 
 
 - **Backend**: Go microservices, Protobuf/gRPC, JSON proxy/gateway
 - **Database**: PostgreSQL with sqlc for type-safe data access
-- **Web**: Next.js (React) — dashboard shell, authentication, profile management
+- **Web**: Next.js 15 (React 19) — dashboard shell, authentication, profile management. Requires Node.js v24.
 - **Mobile**: React Native + Expo
 - **API**: gRPC for service-to-service, HTTP/JSON via gateway for clients
 
@@ -59,6 +59,8 @@ Defined once in `specs/conventions.md` and shared across web and mobile:
 
 ## Run it locally
 
+Requires **Node.js v24** (Next.js 15 compatibility).
+
 ```bash
 # Clone the repository
 git clone <repository-url>
@@ -74,7 +76,7 @@ git submodule update --init --recursive
 cd users
 go run cmd/users/main.go
 
-# Run the web app
+# Run the web app (Node.js v24 required)
 cd app
 npm install
 npm run dev

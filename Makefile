@@ -1,5 +1,8 @@
 # Makefile for niu-u
 # Targets will be added as the project evolves
+#
+# NOTE: Web app requires Node.js v24 (Next.js 15 compatibility).
+# If next build fails with memory issues, set: export NODE_OPTIONS="--max-old-space-size=8192"
 
 .PHONY: help dev build start install test lint clean
 

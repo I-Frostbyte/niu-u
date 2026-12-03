@@ -44,6 +44,14 @@ Color tokens are defined in the root `specs/conventions.md` (Design System secti
 - Export and print functionality
 - Mobile-responsive refinements for tablet
 
+## Phase 5: Infrastructure & Node.js 24 Compatibility
+
+- Upgrade Next.js from 14.2.0 to 15.2+ (Node.js 24 compatible)
+- Upgrade React from 18 to 19
+- Update TypeScript types (@types/react, @types/node)
+- Verify `next build` and `next dev` run successfully on Node.js v24.18.0
+- Update Makefile and README.md with new run commands
+
 ## Implementation Rule
 
 Anytime a new task is run that implements a feature, if that feature has data that needs to be recorded in the Makefile or README.md then those files should be updated accordingly.
