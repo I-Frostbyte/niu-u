@@ -19,6 +19,17 @@ export interface AuthContextType {
   updateProfile: (updates: Partial<User>) => Promise<void>
 }
 
+const MOCK_USER: User = {
+  id: "dev-user-1",
+  email: "demo@niu-u.local",
+  name: "Demo User",
+  avatarUrl: undefined,
+}
+
+const MOCK_TOKEN = "dev-mock-token-123"
+
+const isMockAuth = () => process.env.NEXT_PUBLIC_MOCK_AUTH === "true"
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -27,6 +38,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
+    if (isMockAuth()) {
+      setToken(MOCK_TOKEN)
+      setUser(MOCK_USER)
+      localStorage.setItem("niu-u-token", MOCK_TOKEN)
+      localStorage.setItem("niu-u-user", JSON.stringify(MOCK_USER))
+      setIsLoading(false)
+      return
+    }
+
     const savedToken = localStorage.getItem("niu-u-token")
     const savedUser = localStorage.getItem("niu-u-user")
     if (savedToken && savedUser) {
@@ -37,6 +57,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const login = async (email: string, password: string) => {
+    if (isMockAuth()) {
+      setToken(MOCK_TOKEN)
+      setUser(MOCK_USER)
+      localStorage.setItem("niu-u-token", MOCK_TOKEN)
+      localStorage.setItem("niu-u-user", JSON.stringify(MOCK_USER))
+      return
+    }
     const res = await fetch("http://localhost:8080/v1/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -51,6 +78,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const register = async (email: string, password: string, name: string) => {
+    if (isMockAuth()) {
+      setToken(MOCK_TOKEN)
+      setUser(MOCK_USER)
+      localStorage.setItem("niu-u-token", MOCK_TOKEN)
+      localStorage.setItem("niu-u-user", JSON.stringify(MOCK_USER))
+      return
+    }
     const res = await fetch("http://localhost:8080/v1/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -73,6 +107,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const updateProfile = async (updates: Partial<User>) => {
+    if (isMockAuth()) {
+      const updated = { ...MOCK_USER, ...updates }
+      setUser(updated)
+      localStorage.setItem("niu-u-user", JSON.stringify(updated))
+      return
+    }
     if (!token) throw new Error("Not authenticated")
     const res = await fetch("http://localhost:8080/v1/users/profile", {
       method: "PATCH",

@@ -61,31 +61,39 @@ Defined once in `specs/conventions.md` and shared across web and mobile:
 
 Requires **Node.js v24** (Next.js 15 compatibility).
 
+## Web app without backend (mock auth)
+
+For local development without running any backend services, use the built-in mock authentication:
+
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd niu-u
+cd app
+npm install
+cp .env.local.example .env.local   # sets NEXT_PUBLIC_MOCK_AUTH=true
+npm run dev                          # http://localhost:3000
+```
 
-# Initialize submodules (googleapis for protobuf support)
-git submodule update --init --recursive
+With `NEXT_PUBLIC_MOCK_AUTH=true`, any email/password signs you in as `Demo User` (demo@niu-u.local). The dashboard, profile, and profile edit pages all work without a backend.
 
-# Run database migrations
+## Web app with backend (gateway running)
+
+```bash
+# Start the gateway (and any other services you need)
+make run-gateway
+
+# In another terminal, run the web app without mock auth
+cd app
+npm install
+# .env.local should NOT have NEXT_PUBLIC_MOCK_AUTH=true
+npm run dev                          # http://localhost:3000
+```
+
+## Run database migrations
+
 # (see each service's db/migrations/ for SQL files)
 
 # Start a service
 cd users
 go run cmd/users/main.go
-
-# Run the web app (Node.js v24 required)
-cd app
-npm install
-npm run dev
-
-# Run the mobile app
-cd mobile
-npm install
-npx expo start
-```
 
 ## Test
 
