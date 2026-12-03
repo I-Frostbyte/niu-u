@@ -54,3 +54,7 @@ Niu-U is a personalized digital-life dashboard that brings selected parts of a u
 - [ ] Data deletion workflow
 - [ ] Reliability and performance monitoring
 - [ ] Documentation updates
+
+## Implementation Rule
+
+Anytime a new task is run that implements a feature, if that feature has data that needs to be recorded in the Makefile or README.md then those files should be updated accordingly.
