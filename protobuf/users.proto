@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package users;
+
+option go_package = "niu-u/users";
+
+import "google/protobuf/timestamp.proto";
+
+message User {
+  string id = 1;
+  string email = 2;
+  string name = 3;
+  string avatar_url = 4;
+  string bio = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message Profile {
+  string user_id = 1;
+  string name = 2;
+  string avatar_url = 3;
+  string bio = 4;
+  google.protobuf.Timestamp updated_at = 5;
+}
+
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message AuthResponse {
+  string token = 1;
+  User user = 2;
+}
+
+message GetProfileRequest {
+  string user_id = 1;
+}
+
+service Users {
+  rpc Register(RegisterRequest) returns (AuthResponse);
+  rpc Login(LoginRequest) returns (AuthResponse);
+  rpc GetProfile(GetProfileRequest) returns (Profile);
+  rpc UpdateProfile(Profile) returns (Profile);
+}

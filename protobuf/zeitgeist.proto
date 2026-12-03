@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package zeitgeist;
+
+option go_package = "niu-u/zeitgeist";
+
+import "google/protobuf/timestamp.proto";
+
+message DiscoveryItem {
+  string id = 1;
+  string type = 2;
+  string title = 3;
+  string content = 4;
+  string source_url = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message TrendingTopic {
+  string id = 1;
+  string topic = 2;
+  double score = 3;
+  google.protobuf.Timestamp updated_at = 4;
+}
+
+message ListDiscoveryRequest {
+  string user_id = 1;
+  string type = 2;
+  int32 limit = 3;
+}
+
+message ListDiscoveryResponse {
+  repeated DiscoveryItem items = 1;
+}
+
+message ListTrendingRequest {
+  int32 limit = 1;
+}
+
+message ListTrendingResponse {
+  repeated TrendingTopic topics = 1;
+}
+
+service Zeitgeist {
+  rpc ListDiscovery(ListDiscoveryRequest) returns (ListDiscoveryResponse);
+  rpc ListTrending(ListTrendingRequest) returns (ListTrendingResponse);
+}

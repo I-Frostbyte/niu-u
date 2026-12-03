@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package endeavors;
+
+option go_package = "niu-u/endeavors";
+
+import "google/protobuf/timestamp.proto";
+
+message Goal {
+  string id = 1;
+  string user_id = 2;
+  string title = 3;
+  string description = 4;
+  string target_date = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message ProgressEntry {
+  string id = 1;
+  string goal_id = 2;
+  double value = 3;
+  google.protobuf.Timestamp recorded_at = 4;
+}
+
+message Achievement {
+  string id = 1;
+  string user_id = 2;
+  string badge = 3;
+  string criteria = 4;
+  google.protobuf.Timestamp unlocked_at = 5;
+}
+
+message CreateGoalRequest {
+  string user_id = 1;
+  string title = 2;
+  string description = 3;
+  string target_date = 4;
+}
+
+message CreateProgressRequest {
+  string goal_id = 1;
+  double value = 2;
+}
+
+service Endeavors {
+  rpc CreateGoal(CreateGoalRequest) returns (Goal);
+  rpc GetGoalsByUser(GetGoalsByUserRequest) returns (GetGoalsByUserResponse);
+  rpc CreateProgress(CreateProgressRequest) returns (ProgressEntry);
+  rpc GetAchievementsByUser(GetAchievementsByUserRequest) returns (GetAchievementsByUserResponse);
+}
+
+message GetGoalsByUserRequest {
+  string user_id = 1;
+}
+
+message GetGoalsByUserResponse {
+  repeated Goal goals = 1;
+}
+
+message GetAchievementsByUserRequest {
+  string user_id = 1;
+}
+
+message GetAchievementsByUserResponse {
+  repeated Achievement achievements = 1;
+}

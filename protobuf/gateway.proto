@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package gateway;
+
+option go_package = "niu-u/gateway";
+
+message HealthResponse {
+  string status = 1;
+  string service = 2;
+}
+
+service Gateway {
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+message HealthRequest {}
