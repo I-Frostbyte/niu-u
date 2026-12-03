@@ -31,9 +31,31 @@ Each microservice lives in its own folder under the repository root and follows 
 
 - **Backend**: Go microservices, Protobuf/gRPC, JSON proxy/gateway
 - **Database**: PostgreSQL with sqlc for type-safe data access
-- **Web**: Next.js (React)
+- **Web**: Next.js (React) — dashboard shell, authentication, profile management
 - **Mobile**: React Native + Expo
 - **API**: gRPC for service-to-service, HTTP/JSON via gateway for clients
+
+### Design System Colors
+
+Defined once in `specs/conventions.md` and shared across web and mobile:
+
+| Role | Hex |
+|------|-----|
+| Primary | `#ADEBB3` |
+| Secondary | `#DAB1DA` |
+| Neutral | `#FDFBD4` |
+
+### Web App Routes
+
+| Route | Page |
+|-------|------|
+| `/` | Landing page (marketing, sign in/register CTAs) |
+| `/login` | Authentication — sign in |
+| `/register` | Authentication — create account |
+| `/dashboard` | Dashboard shell with sidebar, navbar, quick actions |
+| `/profile` | User profile view |
+| `/profile/edit` | Profile editing |
+
 
 ## Run it locally
 
