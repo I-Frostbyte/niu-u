@@ -63,6 +63,14 @@ Each Go service follows this structure:
 - `mobile/` — standard React Native + Expo project structure (no Go service conventions)
 - Both apps reference the root `specs/` folder for project-wide roadmap and conventions
 
+## Design System
+
+The app and mobile projects share a common color palette:
+
+- **Primary color**: `#ADEBB3` — used for primary actions, active states, and brand accents
+- **Secondary color**: `#DAB1DA` — used for secondary actions, subtle highlights, and accents
+- **Neutral**: `#FDFBD4` — used for backgrounds, light surfaces, and neutral containers
+
 ## Specification-Driven Development
 
 Every new app and service uses the `specs/` folder at the root to map out their structure before implementation begins.
