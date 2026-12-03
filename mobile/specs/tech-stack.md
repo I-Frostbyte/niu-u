@@ -20,3 +20,7 @@ The mobile app is built with React Native (Expo SDK 50), TypeScript, and communi
 | Storage | Expo SecureStore + AsyncStorage | Secure token storage and local caching |
 | Testing | Jest + React Native Testing Library | Unit and component testing |
 | API Client | fetch / axios | Consumes gateway JSON/HTTP endpoints |
+
+## Feature Directory Rule
+
+Any feature, fix or update with the prefix YYYY-MM-DD that comes from any command must go into the specs folder of that service and not in the root of the app.

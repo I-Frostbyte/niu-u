@@ -12,3 +12,7 @@
 
 - Consumed by: gateway, mobile app, web app
 - Depends on: users (for user context), notifications (for goal reminders)
+
+## Feature Directory Rule
+
+Any feature, fix or update with the prefix YYYY-MM-DD that comes from any command must go into the specs folder of that service and not in the root of the app.

@@ -12,3 +12,7 @@
 
 - Consumed by: gateway, endeavors, notifications, zeitgeist
 - Depends on: PostgreSQL, external OAuth providers (for connected sources)
+
+## Feature Directory Rule
+
+Any feature, fix or update with the prefix YYYY-MM-DD that comes from any command must go into the specs folder of that service and not in the root of the app.
