@@ -17,6 +17,11 @@ export const TABS: TabDef[] = [
   { key: "discovery", label: "Discovery" },
 ]
 
+// Notifications and Discovery live in the outer icon rail, not the inner tab panel.
+export const PANEL_TABS: TabDef[] = TABS.filter(
+  (tab) => tab.key !== "notifications" && tab.key !== "discovery"
+)
+
 interface DashboardTabsContextType {
   activeTab: TabKey
   setActiveTab: (tab: TabKey) => void

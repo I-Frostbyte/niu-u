@@ -143,6 +143,7 @@ export function GrowthCard({
 export interface ListItem {
   title: string
   subtitle: string
+  thumbnail?: string
 }
 
 export function ListCard({
@@ -161,9 +162,19 @@ export function ListCard({
       {items && items.length > 0 ? (
         <ul className="space-y-3 flex-1">
           {items.map((item) => (
-            <li key={item.title} className="flex flex-col border-b border-black/5 dark:border-white/10 pb-3 last:border-0">
-              <span className="text-sm font-medium text-gray-900 dark:text-gray-100">{item.title}</span>
-              <span className="text-xs text-gray-500 dark:text-gray-400">{item.subtitle}</span>
+            <li key={item.title} className="flex items-center gap-3 border-b border-black/5 dark:border-white/10 pb-3 last:border-0">
+              {item.thumbnail && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={item.thumbnail}
+                  alt=""
+                  className="w-10 h-10 rounded-lg object-cover shrink-0"
+                />
+              )}
+              <div className="flex flex-col min-w-0">
+                <span className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{item.title}</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400 truncate">{item.subtitle}</span>
+              </div>
             </li>
           ))}
         </ul>

@@ -2,26 +2,24 @@
 
 import { useEffect } from "react"
 import { usePathname, useRouter } from "next/navigation"
-import { TABS, TabKey, useDashboardTabs } from "@/lib/dashboard-tabs"
+import { PANEL_TABS, TabKey, useDashboardTabs } from "@/lib/dashboard-tabs"
+import { useRailState } from "@/lib/rail-state"
 import {
   SearchIcon,
   GoalIcon,
   ProgressIcon,
   AchievementIcon,
-  NotificationIcon,
-  DiscoveryIcon,
 } from "@/components/icons"
 
-const tabIcons: Record<TabKey, typeof GoalIcon> = {
+const tabIcons: Record<string, typeof GoalIcon> = {
   goals: GoalIcon,
   progress: ProgressIcon,
   achievements: AchievementIcon,
-  notifications: NotificationIcon,
-  discovery: DiscoveryIcon,
 }
 
 export function TabPanel() {
   const { activeTab, setActiveTab, isDrawerOpen, setDrawerOpen } = useDashboardTabs()
+  const { collapsed } = useRailState()
   const pathname = usePathname()
   const router = useRouter()
   const onDashboard = pathname?.startsWith("/dashboard")
@@ -46,7 +44,9 @@ export function TabPanel() {
         />
       )}
       <aside
-        className={`w-60 shrink-0 bg-secondary/40 dark:bg-gray-800/60 border-r border-black/5 dark:border-white/10 flex flex-col py-6 px-4 gap-6 fixed inset-y-0 left-16 z-40 transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 ${
+        className={`w-60 shrink-0 bg-secondary/40 dark:bg-gray-800/60 border-r border-black/5 dark:border-white/10 flex flex-col py-6 px-4 gap-6 fixed inset-y-0 ${
+          collapsed ? "left-16" : "left-48"
+        } z-40 transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 ${
           isDrawerOpen ? "translate-x-0" : "-translate-x-full"
         } lg:z-auto`}
       >
@@ -60,7 +60,7 @@ export function TabPanel() {
         </div>
 
         <nav className="flex-1 flex flex-col gap-1">
-          {TABS.map(({ key, label }) => {
+          {PANEL_TABS.map(({ key, label }) => {
             const Icon = tabIcons[key]
             const active = onDashboard && activeTab === key
             return (

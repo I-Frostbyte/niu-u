@@ -152,6 +152,14 @@ export function ListIcon({ className = base }: IconProps) {
   )
 }
 
+export function ChevronIcon({ className = base }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} stroke="currentColor" strokeWidth={2}>
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  )
+}
+
 export function MetricsIcon({ className = base }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} stroke="currentColor" strokeWidth={2}>
