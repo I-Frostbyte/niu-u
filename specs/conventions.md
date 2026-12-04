@@ -65,11 +65,13 @@ Each Go service follows this structure:
 
 ## Design System
 
-The app and mobile projects share a common color palette:
+The app and mobile projects share a common color palette, sampled from `app/inspo/original-concept.webp`:
 
-- **Primary color**: `#DAB1DA` — used for primary actions, active states, and brand accents
-- **Secondary color**: `#FDFBD4` — used for secondary actions, subtle highlights, and accents
-- **Neutral**: `#ADEBB3` — used for backgrounds, light surfaces, and neutral containers
+- **Primary color**: `#1B4D3E` — deep forest green; primary actions, the icon rail, active nav states
+- **Secondary color**: `#BFE8D4` — soft mint green; secondary actions, subtle highlights, hover states
+- **Accent color**: `#F4C430` — gold; active-state badges, callouts, the one highlighted icon per view
+- **Surface color**: `#FDFCF7` — warm off-white; card and panel backgrounds, main content surfaces
+- **Neutral**: `#7FD9C0` — mint teal; page background and neutral containers behind the app frame
 
 ## Specification-Driven Development
 

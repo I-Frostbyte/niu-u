@@ -13,7 +13,7 @@ export default function ProfilePage() {
   return (
     <div className="max-w-2xl mx-auto space-y-8">
       <div className="flex flex-col md:flex-row md:items-center gap-6">
-        <div className="w-24 h-24 rounded-full bg-primary flex items-center justify-center text-gray-900 font-bold text-3xl md:mr-6">
+        <div className="w-24 h-24 rounded-full bg-primary flex items-center justify-center text-surface font-bold text-3xl md:mr-6">
           {user.name.charAt(0).toUpperCase()}
         </div>
         <div>
@@ -54,7 +54,7 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <Link href="/profile/edit" className="px-6 py-3 bg-primary text-gray-900 font-semibold rounded-lg hover:bg-primary-dark transition-colors inline-flex items-center gap-2">
+      <Link href="/profile/edit" className="px-6 py-3 bg-primary text-surface font-semibold rounded-lg hover:bg-primary-dark transition-colors inline-flex items-center gap-2">
         <span>✏️</span> Edit Profile
       </Link>
     </div>

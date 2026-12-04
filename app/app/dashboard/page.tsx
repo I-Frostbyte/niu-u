@@ -1,58 +1,83 @@
 "use client"
 
 import { useAuth } from "@/lib/auth"
+import { useDashboardTabs } from "@/lib/dashboard-tabs"
+import {
+  OverviewCard,
+  AudienceCard,
+  GrowthCard,
+  ListCard,
+  MetricsCard,
+} from "@/components/cards"
 
 export default function DashboardPage() {
   const { user } = useAuth()
+  const { activeTab } = useDashboardTabs()
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-600 mt-2">
-          Welcome back, {user?.name || "User"}. Here's an overview of your digital life.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <p className="text-sm text-gray-500">
+        Welcome back, {user?.name || "User"} — here's your {activeTab} overview.
+      </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-          <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">
-            Active Goals
-          </h3>
-          <div className="text-4xl font-bold text-primary">0</div>
-          <p className="mt-2 text-sm text-gray-500">No goals yet</p>
-        </div>
-
-        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-          <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">
-            Progress
-          </h3>
-          <div className="text-4xl font-bold text-secondary">0%</div>
-          <p className="mt-2 text-sm text-gray-500">Keep it up!</p>
-        </div>
-
-        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-          <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">
-            Notifications
-          </h3>
-          <div className="text-4xl font-bold text-gray-900">0</div>
-          <p className="mt-2 text-sm text-gray-500">All caught up</p>
-        </div>
-      </div>
-
-      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-        <h3 className="text-lg font-bold text-gray-900 mb-4">Quick Actions</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <button className="flex items-center gap-3 px-4 py-3 bg-primary text-gray-900 rounded-lg hover:bg-primary-dark transition-colors text-sm font-medium">
-            <span>🎯</span> Create Goal
-          </button>
-          <button className="flex items-center gap-3 px-4 py-3 bg-secondary text-gray-900 rounded-lg hover:bg-secondary-dark transition-colors text-sm font-medium">
-            <span>📊</span> Log Progress
-          </button>
-          <button className="flex items-center gap-3 px-4 py-3 bg-neutral text-gray-900 rounded-lg hover:bg-neutral-dark transition-colors text-sm font-medium">
-            <span>🔍</span> Explore
-          </button>
-        </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <OverviewCard
+          className="lg:col-span-5"
+          title={activeTab === "goals" ? "Goals Overview" : "Overview"}
+          rows={
+            activeTab === "goals"
+              ? [
+                  { label: "Active Goals", value: "0" },
+                  { label: "Completed Goals", value: "0" },
+                  { label: "Total Goals", value: "0" },
+                ]
+              : undefined
+          }
+          emptyMessage={
+            activeTab === "goals" ? "No goals yet — create your first goal." : "No overview data yet."
+          }
+        />
+        <AudienceCard
+          className="lg:col-span-3"
+          title={activeTab === "discovery" ? "Trending Topics" : "Audience"}
+          emptyMessage={
+            activeTab === "discovery"
+              ? "No discovery content yet — connect a source to explore trends."
+              : "No audience data yet."
+          }
+        />
+        <GrowthCard
+          className="lg:col-span-4"
+          title={activeTab === "progress" ? "Progress Over Time" : "Growth"}
+          points={undefined}
+          emptyMessage={
+            activeTab === "progress" ? "No progress logged yet." : "No growth data yet."
+          }
+        />
+        <ListCard
+          className="lg:col-span-8"
+          title={activeTab === "achievements" ? "Achievements" : "Latest Content Insights"}
+          items={undefined}
+          emptyMessage={
+            activeTab === "achievements"
+              ? "No achievements yet — complete goals to earn them."
+              : "No content insights yet."
+          }
+        />
+        <MetricsCard
+          className="lg:col-span-4"
+          title={activeTab === "notifications" ? "Notification Activity" : "Messaging Performance"}
+          rows={
+            activeTab === "notifications"
+              ? [
+                  { label: "Total", value: "0" },
+                  { label: "Unread", value: "0" },
+                  { label: "Read", value: "0" },
+                ]
+              : undefined
+          }
+          emptyMessage={activeTab === "notifications" ? "All caught up." : "No messaging data yet."}
+        />
       </div>
     </div>
   )

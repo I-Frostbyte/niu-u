@@ -41,20 +41,22 @@ Defined once in `specs/conventions.md` and shared across web and mobile:
 
 | Role | Hex |
 |------|-----|
-| Primary | `#DAB1DA` |
-| Secondary | `#FDFBD4` |
-| Neutral | `#ADEBB3` |
+| Primary | `#1B4D3E` |
+| Secondary | `#BFE8D4` |
+| Accent | `#F4C430` |
+| Surface | `#FDFCF7` |
+| Neutral | `#7FD9C0` |
 
 ### Web App Routes
 
 | Route | Page |
 |-------|------|
-| `/` | Landing page (marketing, sign in/register CTAs) |
-| `/login` | Authentication — sign in |
-| `/register` | Authentication — create account |
-| `/dashboard` | Dashboard shell with sidebar, navbar, quick actions |
+| `/` | Redirects to `/dashboard` |
+| `/dashboard` | Oleo-style dashboard shell — icon rail, tab panel (Goals/Progress/Achievements/Notifications/Discovery), breadcrumb header, content cards |
 | `/profile` | User profile view |
 | `/profile/edit` | Profile editing |
+
+`/login` and `/register` still exist on disk but are unlinked: the auth stage is suppressed until the `gateway`/`users` auth endpoints exist, so the app always enters directly on the mock user.
 
 
 ## Run it locally
@@ -72,7 +74,7 @@ cp .env.local.example .env.local   # sets NEXT_PUBLIC_MOCK_AUTH=true
 npm run dev                          # http://localhost:3000
 ```
 
-With `NEXT_PUBLIC_MOCK_AUTH=true`, any email/password signs you in as `Demo User` (demo@niu-u.local). The dashboard, profile, and profile edit pages all work without a backend.
+With `NEXT_PUBLIC_MOCK_AUTH=true`, the app enters directly as `Demo User` (demo@niu-u.local) — there is no sign-in step. The dashboard, profile, and profile edit pages all work without a backend.
 
 ## Web app with backend (gateway running)
 

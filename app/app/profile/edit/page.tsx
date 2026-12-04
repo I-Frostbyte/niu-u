@@ -62,7 +62,7 @@ export default function ProfileEditPage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full px-4 py-3 bg-primary text-gray-900 font-semibold rounded-lg hover:bg-primary-dark disabled:opacity-50 transition-colors"
+            className="w-full px-4 py-3 bg-primary text-surface font-semibold rounded-lg hover:bg-primary-dark disabled:opacity-50 transition-colors"
           >
             {saving ? "Saving..." : "Save Changes"}
           </button>

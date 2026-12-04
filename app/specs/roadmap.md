@@ -52,6 +52,14 @@ Color tokens are defined in the root `specs/conventions.md` (Design System secti
 - Verify `next build` and `next dev` run successfully on Node.js v24.18.0
 - Update Makefile and README.md with new run commands
 
+## Phase 6: Oleo-Inspired Redesign & Auth Suppression
+
+- Suppress (do not delete) the auth stage: no route ever requires `/login` or `/register` while the gateway's auth endpoints don't exist yet; the app always enters on the mock user
+- Scan and fully implement the layout in `app/inspo/original-concept.webp` (the authoritative reference for this phase, superseding the other `app/inspo/*.webp` files used for Phase 1): icon rail, secondary tab list, breadcrumb header, stat/overview card, audience card, growth chart card, content list card, and side metrics card
+- Replace the current dashboard shell, navbar, and sidebar entirely with this layout — no leftover Phase 1 UI
+- Retarget the mockup's 5 secondary tabs (originally social networks) to Niu-U's own mission: Goals, Progress, Achievements, Notifications, Discovery
+- Adopt the expanded 5-token color palette (primary/secondary/accent/surface/neutral) defined in root `specs/conventions.md`, sampled from `original-concept.webp`, and update `tailwind.config.js`, `globals.css`, and every component that references the old 3-token palette
+
 ## Implementation Rule
 
 Anytime a new task is run that implements a feature, if that feature has data that needs to be recorded in the Makefile or README.md then those files should be updated accordingly.
