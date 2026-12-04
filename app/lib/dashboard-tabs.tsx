@@ -20,15 +20,18 @@ export const TABS: TabDef[] = [
 interface DashboardTabsContextType {
   activeTab: TabKey
   setActiveTab: (tab: TabKey) => void
+  isDrawerOpen: boolean
+  setDrawerOpen: (open: boolean) => void
 }
 
 const DashboardTabsContext = createContext<DashboardTabsContextType | undefined>(undefined)
 
 export function DashboardTabsProvider({ children }: { children: ReactNode }) {
   const [activeTab, setActiveTab] = useState<TabKey>("goals")
+  const [isDrawerOpen, setDrawerOpen] = useState(false)
 
   return (
-    <DashboardTabsContext.Provider value={{ activeTab, setActiveTab }}>
+    <DashboardTabsContext.Provider value={{ activeTab, setActiveTab, isDrawerOpen, setDrawerOpen }}>
       {children}
     </DashboardTabsContext.Provider>
   )

@@ -16,7 +16,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-gray-500 dark:text-gray-400">
         Welcome back, {user?.name || "User"} — here's your {activeTab} overview.
       </p>
 

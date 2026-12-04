@@ -17,38 +17,38 @@ export default function ProfilePage() {
           {user.name.charAt(0).toUpperCase()}
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">{user.name}</h1>
-          <p className="text-gray-600">{user.email}</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{user.name}</h1>
+          <p className="text-gray-600 dark:text-gray-400">{user.email}</p>
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-        <h2 className="text-lg font-bold text-gray-900 mb-4">Account Information</h2>
+      <div className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-white/10 shadow-sm">
+        <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">Account Information</h2>
         <div className="space-y-4">
-          <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-            <span className="text-gray-600">Email</span>
-            <span className="text-gray-900 font-medium">{user.email}</span>
+          <div className="flex justify-between items-center border-b border-gray-100 dark:border-white/10 pb-2">
+            <span className="text-gray-600 dark:text-gray-400">Email</span>
+            <span className="text-gray-900 dark:text-gray-100 font-medium">{user.email}</span>
           </div>
-          <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-            <span className="text-gray-600">Member Since</span>
-            <span className="text-gray-900 font-medium">Today</span>
+          <div className="flex justify-between items-center border-b border-gray-100 dark:border-white/10 pb-2">
+            <span className="text-gray-600 dark:text-gray-400">Member Since</span>
+            <span className="text-gray-900 dark:text-gray-100 font-medium">Today</span>
           </div>
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-        <h2 className="text-lg font-bold text-gray-900 mb-4">Preferences</h2>
+      <div className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-white/10 shadow-sm">
+        <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">Preferences</h2>
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-gray-600">Email Notifications</span>
-            <button className="w-12 h-6 bg-secondary rounded-full relative">
-              <span className="absolute top-1 left-1 w-4 h-4 bg-white rounded-full"></span>
+            <span className="text-gray-600 dark:text-gray-400">Email Notifications</span>
+            <button className="w-12 h-6 bg-secondary dark:bg-gray-700 rounded-full relative">
+              <span className="absolute top-1 left-1 w-4 h-4 bg-white dark:bg-gray-300 rounded-full"></span>
             </button>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-gray-600">Push Notifications</span>
-            <button className="w-12 h-6 bg-secondary rounded-full relative">
-              <span className="absolute top-1 left-1 w-4 h-4 bg-white rounded-full"></span>
+            <span className="text-gray-600 dark:text-gray-400">Push Notifications</span>
+            <button className="w-12 h-6 bg-secondary dark:bg-gray-700 rounded-full relative">
+              <span className="absolute top-1 left-1 w-4 h-4 bg-white dark:bg-gray-300 rounded-full"></span>
             </button>
           </div>
         </div>

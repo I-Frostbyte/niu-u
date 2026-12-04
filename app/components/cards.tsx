@@ -13,8 +13,8 @@ function CardFrame({
   children: ReactNode
 }) {
   return (
-    <div className={`bg-surface rounded-xl border border-black/5 shadow-sm p-5 flex flex-col ${className}`}>
-      <div className="flex items-center gap-2 text-gray-500 mb-4">
+    <div className={`bg-surface dark:bg-gray-800 rounded-xl border border-black/5 dark:border-white/10 shadow-sm p-5 flex flex-col ${className}`}>
+      <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 mb-4">
         {icon}
         <h3 className="text-sm font-semibold">{title}</h3>
       </div>
@@ -25,7 +25,7 @@ function CardFrame({
 
 function EmptyState({ message }: { message: string }) {
   return (
-    <div className="flex-1 flex items-center justify-center text-center text-sm text-gray-400 py-6">
+    <div className="flex-1 flex items-center justify-center text-center text-sm text-gray-400 dark:text-gray-500 py-6">
       {message}
     </div>
   )
@@ -52,9 +52,9 @@ export function OverviewCard({
       {rows && rows.length > 0 ? (
         <div className="space-y-3">
           {rows.map((row) => (
-            <div key={row.label} className="flex items-center justify-between border-b border-black/5 pb-2 last:border-0">
-              <span className="text-sm text-gray-500">{row.label}</span>
-              <span className="text-sm font-semibold text-gray-900">{row.value}</span>
+            <div key={row.label} className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-2 last:border-0">
+              <span className="text-sm text-gray-500 dark:text-gray-400">{row.label}</span>
+              <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{row.value}</span>
             </div>
           ))}
         </div>
@@ -89,8 +89,8 @@ export function AudienceCard({
         <div className="space-y-3 flex-1">
           {bars.map((bar) => (
             <div key={bar.label} className="flex items-center gap-3 text-xs">
-              <span className="w-14 text-gray-500">{bar.label}</span>
-              <div className="flex-1 h-2 bg-secondary/50 rounded-full overflow-hidden">
+              <span className="w-14 text-gray-500 dark:text-gray-400">{bar.label}</span>
+              <div className="flex-1 h-2 bg-secondary/50 dark:bg-gray-700 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-primary rounded-full"
                   style={{ width: `${max ? (bar.value / max) * 100 : 0}%` }}
@@ -161,9 +161,9 @@ export function ListCard({
       {items && items.length > 0 ? (
         <ul className="space-y-3 flex-1">
           {items.map((item) => (
-            <li key={item.title} className="flex flex-col border-b border-black/5 pb-3 last:border-0">
-              <span className="text-sm font-medium text-gray-900">{item.title}</span>
-              <span className="text-xs text-gray-500">{item.subtitle}</span>
+            <li key={item.title} className="flex flex-col border-b border-black/5 dark:border-white/10 pb-3 last:border-0">
+              <span className="text-sm font-medium text-gray-900 dark:text-gray-100">{item.title}</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400">{item.subtitle}</span>
             </li>
           ))}
         </ul>
@@ -191,8 +191,8 @@ export function MetricsCard({
         <div className="space-y-3">
           {rows.map((row) => (
             <div key={row.label} className="flex items-center justify-between">
-              <span className="text-sm text-gray-500">{row.label}</span>
-              <span className="text-sm font-semibold text-gray-900">{row.value}</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">{row.label}</span>
+              <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{row.value}</span>
             </div>
           ))}
         </div>

@@ -60,6 +60,13 @@ Color tokens are defined in the root `specs/conventions.md` (Design System secti
 - Retarget the mockup's 5 secondary tabs (originally social networks) to Niu-U's own mission: Goals, Progress, Achievements, Notifications, Discovery
 - Adopt the expanded 5-token color palette (primary/secondary/accent/surface/neutral) defined in root `specs/conventions.md`, sampled from `original-concept.webp`, and update `tailwind.config.js`, `globals.css`, and every component that references the old 3-token palette
 
+## Phase 7: Responsive Layout & Dark Mode Fix
+
+- Fix the Phase 6 shell so it fits any screen width (phones through desktop) with no horizontal scroll: below the `lg` breakpoint, the tab sidebar becomes an off-canvas drawer (toggled from the breadcrumb header, with a backdrop); the icon rail stays visible at all widths
+- Make the existing light/dark toggle actually change the app's appearance: add real `dark:` variants across the dashboard shell, icon rail, tab panel, breadcrumb header, every card in `components/cards.tsx`, and the profile/auth pages, instead of only recoloring the outer page background
+- Add an inline theme-detection script in `app/layout.tsx` so there's no flash of the wrong theme on reload
+- No new features, routes, or backend calls — layout and theming correction only, over the Phase 6 UI
+
 ## Implementation Rule
 
 Anytime a new task is run that implements a feature, if that feature has data that needs to be recorded in the Makefile or README.md then those files should be updated accordingly.

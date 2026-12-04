@@ -32,13 +32,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-neutral p-4">
-      <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
+    <div className="min-h-screen flex items-center justify-center bg-neutral dark:bg-gray-950 p-4">
+      <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
             {mode === "login" ? "Welcome Back" : "Create Account"}
           </h1>
-          <p className="text-gray-600 mt-2">
+          <p className="text-gray-600 dark:text-gray-400 mt-2">
             {mode === "login"
               ? "Sign in to access your dashboard"
               : "Join Niu-U today"}
@@ -46,14 +46,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
         </div>
 
         {error && (
-          <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+          <div className="mb-6 p-3 bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-900 rounded-lg text-sm text-red-700 dark:text-red-300">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Email
             </label>
             <input
@@ -61,12 +61,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none"
+              className="w-full px-4 py-2 border border-gray-300 dark:border-white/10 dark:bg-gray-900 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Password
             </label>
             <input
@@ -75,13 +75,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none"
+              className="w-full px-4 py-2 border border-gray-300 dark:border-white/10 dark:bg-gray-900 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none"
             />
           </div>
 
           {mode === "register" && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Full Name
               </label>
               <input
@@ -89,7 +89,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none"
+                className="w-full px-4 py-2 border border-gray-300 dark:border-white/10 dark:bg-gray-900 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none"
               />
             </div>
           )}
@@ -103,13 +103,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-600">
+        <p className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
           {mode === "login"
             ? "Don't have an account? "
             : "Already have an account? "}
           <Link
             href={mode === "login" ? "/register" : "/login"}
-            className="text-primary font-medium hover:underline"
+            className="text-primary dark:text-secondary font-medium hover:underline"
           >
             {mode === "login" ? "Create one" : "Sign in"}
           </Link>

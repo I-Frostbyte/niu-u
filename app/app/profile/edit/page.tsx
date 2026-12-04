@@ -29,26 +29,26 @@ export default function ProfileEditPage() {
   return (
     <div className="max-w-lg mx-auto space-y-6">
       <div className="flex items-center gap-4">
-        <Link href="/profile" className="text-gray-600 hover:text-primary">
+        <Link href="/profile" className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-secondary">
           ← Back to Profile
         </Link>
-        <h1 className="text-2xl font-bold text-gray-900 flex-1">Edit Profile</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 flex-1">Edit Profile</h1>
       </div>
 
       {message && (
         <div className={`p-3 rounded-lg ${
           message === "Profile updated successfully!"
-            ? "bg-green-50 text-green-700 border border-green-200"
-            : "bg-red-50 text-red-700 border border-red-200"
+            ? "bg-green-50 dark:bg-green-950 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-900"
+            : "bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900"
         }`}>
           {message}
         </div>
       )}
 
-      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+      <div className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-white/10 shadow-sm">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Full Name
             </label>
             <input
@@ -56,7 +56,7 @@ export default function ProfileEditPage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none"
+              className="w-full px-4 py-2 border border-gray-300 dark:border-white/10 dark:bg-gray-900 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none"
             />
           </div>
           <button
