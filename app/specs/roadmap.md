@@ -67,6 +67,13 @@ Color tokens are defined in the root `specs/conventions.md` (Design System secti
 - Add an inline theme-detection script in `app/layout.tsx` so there's no flash of the wrong theme on reload
 - No new features, routes, or backend calls — layout and theming correction only, over the Phase 6 UI
 
+## Phase 8: Rail Navigation & Mock Data
+
+- Move the Notifications and Discovery entries out of the inner tab panel and into the outer icon rail, each represented by its own icon (the breadcrumb header's bell icon stays as a second entry point into Notifications)
+- Make the outer icon rail collapsible, toggling between icon-only and icon+label, with the choice persisted like the theme
+- Verify the light/dark toggle stays visible and functional through the rail changes
+- Fill every dashboard tab and the profile pages with dummy data, served from new `lib/mock/*` functions shaped like future gateway calls, with thumbnails cycled from the images in `app/inspo/`
+
 ## Implementation Rule
 
 Anytime a new task is run that implements a feature, if that feature has data that needs to be recorded in the Makefile or README.md then those files should be updated accordingly.
