@@ -4,9 +4,9 @@
 
 The mobile app is built with React Native (Expo SDK 50), TypeScript, and communicates with the gateway's JSON/HTTP API. It follows the same design system as the web app:
 
-- **Primary**: `#ADEBB3`
-- **Secondary**: `#DAB1DA`
-- **Neutral**: `#FDFBD4`
+- **Primary**: `#DAB1DA`
+- **Secondary**: `#FDFBD4`
+- **Neutral**: `#ADEBB3`
 
 ## Tech Choices
 

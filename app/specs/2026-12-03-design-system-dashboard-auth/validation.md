@@ -2,10 +2,10 @@
 
 ## Success Criteria
 
-1. `app/specs/roadmap.md` contains no hard-coded color values (`#ADEBB3`, `#DAB1DA`, `#FDFBD4`); all color references point to root `specs/conventions.md`.
+1. `app/specs/roadmap.md` contains no hard-coded color values (`#DAB1DA`, `#FDFBD4`, `#ADEBB3`); all color references point to root `specs/conventions.md`.
 2. `mobile/specs/roadmap.md` contains no hard-coded color values; all color references point to root `specs/conventions.md`.
-3. `app/app/globals.css` defines CSS custom properties for primary, secondary, and neutral colors matching `#ADEBB3`, `#DAB1DA`, `#FDFBD4`.
-4. `mobile/App.tsx` (or a shared theme file) defines color constants matching `#ADEBB3`, `#DAB1DA`, `#FDFBD4`.
+3. `app/app/globals.css` defines CSS custom properties for primary, secondary, and neutral colors matching `#DAB1DA`, `#FDFBD4`, `#ADEBB3`.
+4. `mobile/App.tsx` (or a shared theme file) defines color constants matching `#DAB1DA`, `#FDFBD4`, `#ADEBB3`.
 5. `app/page.tsx` implements a landing page using design system colors and layout inspired by `app/inspo/*.webp`.
 6. Dashboard shell renders with navigation, sidebar, and main content area using Tailwind utilities mapped to design system tokens.
 7. Login and register pages exist and connect to gateway JSON/HTTP API endpoints.

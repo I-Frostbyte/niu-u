@@ -4,8 +4,8 @@
 
 1.1 Update `app/specs/tech-stack.md` to reference root `specs/conventions.md` for color tokens (remove hard-coded values).
 1.2 Update `mobile/specs/tech-stack.md` to reference root `specs/conventions.md` for color tokens (remove hard-coded values).
-1.3 Update `app/app/globals.css` to define CSS custom properties for primary (`#ADEBB3`), secondary (`#DAB1DA`), and neutral (`#FDFBD4`) colors.
-1.4 Define color constants in `mobile/App.tsx` or a shared theme file using `#ADEBB3`, `#DAB1DA`, `#FDFBD4`.
+1.3 Update `app/app/globals.css` to define CSS custom properties for primary (`#DAB1DA`), secondary (`#FDFBD4`), and neutral (`#ADEBB3`) colors.
+1.4 Define color constants in `mobile/App.tsx` or a shared theme file using `#DAB1DA`, `#FDFBD4`, `#ADEBB3`.
 1.5 Apply color constants to the welcome screen styles in `mobile/App.tsx`.
 1.6 Update `app/app/layout.tsx` or page components to use the CSS custom properties where applicable.
 

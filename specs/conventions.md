@@ -67,9 +67,9 @@ Each Go service follows this structure:
 
 The app and mobile projects share a common color palette:
 
-- **Primary color**: `#ADEBB3` — used for primary actions, active states, and brand accents
-- **Secondary color**: `#DAB1DA` — used for secondary actions, subtle highlights, and accents
-- **Neutral**: `#FDFBD4` — used for backgrounds, light surfaces, and neutral containers
+- **Primary color**: `#DAB1DA` — used for primary actions, active states, and brand accents
+- **Secondary color**: `#FDFBD4` — used for secondary actions, subtle highlights, and accents
+- **Neutral**: `#ADEBB3` — used for backgrounds, light surfaces, and neutral containers
 
 ## Specification-Driven Development
 

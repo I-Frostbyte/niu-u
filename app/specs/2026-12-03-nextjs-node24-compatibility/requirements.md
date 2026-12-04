@@ -7,7 +7,7 @@ Upgrade the Niu-U web app (`app/`) from Next.js 14.2.0 / React 18 to Next.js 15.
 - **Next.js 15.2+** (selected over Next.js 14 with nvm workaround): Maximum forward compatibility with Node.js v24.18.0; no version-manager dependency.
 - **React 19**: Paired with Next.js 15 as the officially supported React version.
 - **Feature directory**: `app/specs/2026-12-03-nextjs-node24-compatibility/` per the YYYY-MM-DD feature directory rule in `app/specs/tech-stack.md`.
-- **Colors**: Continue referencing root `specs/conventions.md` design system (`#ADEBB3`, `#DAB1DA`, `#FDFBD4`) — no hard-coded values.
+- **Colors**: Continue referencing root `specs/conventions.md` design system (`#DAB1DA`, `#FDFBD4`, `#ADEBB3`) — no hard-coded values.
 
 ## Context
 - Reference: `app/specs/mission.md` — web app is the dashboard hub, desktop-first, service-agnostic via gateway.

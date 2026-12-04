@@ -41,9 +41,9 @@ Defined once in `specs/conventions.md` and shared across web and mobile:
 
 | Role | Hex |
 |------|-----|
-| Primary | `#ADEBB3` |
-| Secondary | `#DAB1DA` |
-| Neutral | `#FDFBD4` |
+| Primary | `#DAB1DA` |
+| Secondary | `#FDFBD4` |
+| Neutral | `#ADEBB3` |
 
 ### Web App Routes
 

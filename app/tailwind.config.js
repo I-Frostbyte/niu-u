@@ -8,16 +8,16 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: "#ADEBB3",
-          dark: "#7fd695",
-        },
-        secondary: {
           DEFAULT: "#DAB1DA",
           dark: "#c39cc5",
         },
-        neutral: {
+        secondary: {
           DEFAULT: "#FDFBD4",
           dark: "#ece8a3",
+        },
+        neutral: {
+          DEFAULT: "#ADEBB3",
+          dark: "#7fd695",
         },
       },
     },

@@ -3,7 +3,7 @@
 ## Scope
 
 Implement Phase 1 Foundation (MVP) features for the Next.js web app (`app/`):
-1. **Design system color tokens** — integrate shared colors (`#ADEBB3`, `#DAB1DA`, `#FDFBD4`) from root `specs/conventions.md` into both `app/` and `mobile/`, with no hard-coded values in app-specific roadmap or tech-stack files.
+1. **Design system color tokens** — integrate shared colors (`#DAB1DA`, `#FDFBD4`, `#ADEBB3`) from root `specs/conventions.md` into both `app/` and `mobile/`, with no hard-coded values in app-specific roadmap or tech-stack files.
 2. **Dashboard shell** — landing page and dashboard shell inspired by `.webp` files in `app/inspo/`, using design system colors and Tailwind utilities.
 3. **Authentication integration** — login and register screens connecting to the gateway's JSON/HTTP API, with JWT/session handling and auth-protected routes.
 

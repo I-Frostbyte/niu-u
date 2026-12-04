@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #ADEBB3;
-  --color-primary-dark: #7fd695;
-  --color-secondary: #DAB1DA;
-  --color-secondary-dark: #c39cc5;
-  --color-neutral: #FDFBD4;
-  --color-neutral-dark: #ece8a3;
+  --color-primary: #DAB1DA;
+  --color-primary-dark: #c39cc5;
+  --color-secondary: #FDFBD4;
+  --color-secondary-dark: #ece8a3;
+  --color-neutral: #ADEBB3;
+  --color-neutral-dark: #7fd695;
 }
 
 body {
